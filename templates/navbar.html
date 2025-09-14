@@ -11,15 +11,19 @@
         </li>
         {% if request.user.is_authenticated %}
          <li class="nav-item">
-            <a class="nav-link active" href="{% url 'logout' %}">Logout</a>
+            <a class="nav-link active" href="{% url 'account_logout' %}">Logout</a>
         </li>
         {% else %}
+        {% if not request.resolver_match.url_name == 'account_login' %}
         <li class="nav-item">
-            <a class="nav-link active" href="{% url 'login' %}">Login</a>
+            <a class="nav-link active" href="{% url 'account_login' %}">Login</a>
         </li>
+        {% endif %}
+        {% if not request.resolver_match.url_name == 'account_signup' %}
          <li class="nav-item">
-            <a class="nav-link active" href="{% url 'signup' %}">Signup</a>
+            <a class="nav-link active" href="{% url 'account_signup' %}">Signup</a>
         </li>
+        {% endif %}
         {% endif %}
       </ul>
      
