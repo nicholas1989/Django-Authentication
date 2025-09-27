@@ -1,16 +1,20 @@
 from django.conf import settings
 from django.conf.urls.static import static
+from rest_framework.authtoken import views
 from django.contrib import admin
 from django.urls import path, include
-from core.views import home, MySignupView
+from core.views import home, MySignupView, HomeView
 
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('accounts/', include('allauth.urls')),
+    path('api-auth/', include('rest_framework.urls')),
+    path('api-token-auth/', views.obtain_auth_token),
     path('', home, name='home'),
+    path('json/', HomeView.as_view(), name='home-json'),
     path('signup/', MySignupView.as_view(), name='signup'),
-    path('accounts/', include('django.contrib.auth.urls'))
+    path('accounts/', include('django.contrib.auth.urls')), 
 ]
 
 if settings.DEBUG:

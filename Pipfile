@@ -19,6 +19,7 @@ django = "*"
 django-allauth = {extras = ["socialaccount"], version = "*"}
 django-crispy-forms = "*"
 crispy-bootstrap5 = "*"
+djangorestframework = "*"
 
 [requires]
 python_version = "3.13"
