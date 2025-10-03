@@ -20,6 +20,7 @@ ACCOUNT_FORMS = {
 }
 
 INSTALLED_APPS = [
+    # Django core apps
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -28,17 +29,25 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     
     
-    # Third party apps
-    'allauth.socialaccount',
-
-    'allauth',
-    'allauth.account',
-    'allauth.socialaccount.providers.google',
-    'crispy_forms',
-    'crispy_bootstrap5',
+    # REST Framework & Authentication
     'rest_framework',
     'rest_framework.authtoken',
+    'dj_rest_auth',
     
+    # Allauth integration
+    'django.contrib.sites',
+    'allauth',
+    'allauth.account',
+    'dj_rest_auth.registration',
+    
+    # Social authentication
+    'allauth.socialaccount',
+    'allauth.socialaccount.providers.google',
+    
+    # Forms
+    'crispy_forms',
+    'crispy_bootstrap5',
+   
     # project apps
     'core',
 ]
@@ -95,10 +104,7 @@ DATABASES = {
 }
 
 AUTHENTICATION_BACKENDS = [
-    # Needed to login by username in Django admin, regardless of `allauth`
     'django.contrib.auth.backends.ModelBackend',
-
-    # `allauth` specific authentication methods, such as login by email
     'allauth.account.auth_backends.AuthenticationBackend',
 ]
 
@@ -106,9 +112,11 @@ AUTHENTICATION_BACKENDS = [
 SITE_ID = 1 
 
 # Allauth configuration for email-only authentication
+ACCOUNT_AUTHENTICATION_METHOD = 'email'
 ACCOUNT_LOGIN_METHODS = {"email"}
 ACCOUNT_EMAIL_REQUIRED = True
 ACCOUNT_EMAIL_REQUIRED = True
+ACCOUNT_USER_MODEL_USERNAME_FIELD = None
 ACCOUNT_USERNAME_REQUIRED = False
 ACCOUNT_SIGNUP_FIELDS = ['email*', 'password1*', 'password2*']
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'

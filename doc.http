@@ -1,14 +1,46 @@
+@baseUrl = http://127.0.0.1:8000
 
 
-GET http://127.0.0.1:8000/json/ HTTP/1.1
-Content-Type: application/json
-Authorization: Token 276f025960b11a1bc8ea5ee9cafaea8f5f542b14
-
-
-POST http://127.0.0.1:8000/api-token-auth/ HTTP/1.1
+### Rest Framework Obtain Token
+# @name token
+POST {{baseUrl}}/api-token-auth/ HTTP/1.1
 Content-Type: application/json
 
 {
     "username": "nkem@test.com",
     "password": "squash"
 }
+
+
+### Rest Framework Test Authentication  Required View
+GET {{baseUrl}}/json/ HTTP/1.1
+Content-Type: application/json
+Authorization: Token {{token.response.body.token}}
+
+
+### Rest Auth Registration
+POST {{baseUrl}}/dj-rest-auth/registration/ HTTP/1.1
+Content-Type: application/json
+
+{
+    "email": "chioma@test.com",
+    "password1": "chioma",
+    "password2": "chioma"
+}
+
+
+### Rest Auth Login
+# @name restAuthToken
+POST {{baseUrl}}/dj-rest-auth/login/ HTTP/1.1
+Content-Type: application/json
+
+{
+    "email": "chioma@test.com",
+    "password": "chioma"
+}
+
+
+### Rest Auth Test Authentication
+GET {{baseUrl}}/json/ HTTP/1.1
+Content-Type: application/json
+Authorization: Token {{restAuthToken.response.body.key}}
